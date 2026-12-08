@@ -1,0 +1,21 @@
+{
+  "name": "go-code-lyrics",
+  "version": "1.2.3",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "npm run build && node scripts/test.mjs",
+    "typecheck": "tsc --noEmit",
+    "package": "npm run build && python3 scripts/package.py",
+    "qa:visual": "npm run build && node scripts/visual.mjs",
+    "test:visual": "npm run build && node scripts/visual.mjs --capture"
+  },
+  "devDependencies": {
+    "esbuild": "0.13.12",
+    "typescript": "4.4.4"
+  }
+}

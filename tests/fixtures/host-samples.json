@@ -1,0 +1,9 @@
+[
+  {"fullText":"Listen to the rain", "startTime":0.8,"endTime":3.4,"words":[{"text":"Listen ","startTime":0.8,"endTime":1.4},{"text":"to ","startTime":1.6,"endTime":1.9},{"text":"the ","startTime":2,"endTime":2.25},{"text":"rain","startTime":2.5,"endTime":3.4}]},
+  {"fullText":"on the windowpane", "startTime":3.7,"endTime":5.5,"words":[{"text":"on the windowpane","startTime":3.7,"endTime":5.5}]},
+  {"fullText":"Тише, город спит.", "startTime":6,"endTime":8.6,"words":[]},
+  {"fullText":"Stay a little longer", "startTime":9,"endTime":12,"words":[{"text":"Stay ","startTime":9,"endTime":9.7},{"text":"a ","startTime":10,"endTime":10.2},{"text":"little ","startTime":10.3,"endTime":10.9},{"text":"longer","startTime":11,"endTime":12}]},
+  {"fullText":"before the lights go out", "startTime":12.5,"endTime":15,"words":[]},
+  {"fullText":"Listen to the rain", "startTime":17,"endTime":19.2,"words":[],"songPart":"Chorus"},
+  {"fullText":"we are still here", "startTime":19.5,"endTime":22,"words":[],"songPart":"Chorus"}
+]
