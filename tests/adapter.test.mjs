@@ -123,8 +123,9 @@ test('language override is available on an expanded mod row and updates the curr
   assert.equal(app.sectionChanges.size,0);
 });
 
-test('transparent background can be toggled live and preserves an already transparent surface', () => {
+test('editor opts into the Folia background and respects transparent surfaces', () => {
   const app = mountFixture(makeSurface(),activate,fixture);
+  assert.equal(app.def.hostLayers.background,true);
   assert.equal(app.stage().dataset.transparent,'false');
   app.change({transparentBg:true});
   assert.equal(app.stage().dataset.transparent,'true');
