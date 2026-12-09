@@ -4,7 +4,7 @@ export const defaults = {
   breadcrumbs: false, minimap: false, status: false, smooth: 50, cursor: 'bar', blink: true,
   scroll: 60, zoom: 68, highlight: true, intensity: 80, mode: 'creative', density: 'medium',
   template: 'auto', maxLines: 14, boilerplate: true, glow: false, brackets: false,
-  visualFx: 'cinema', sway: 75, filter: 66, letterFx: 90, glitch: false, autocomplete: false, errors: false, backgroundFx: false, terminal: false, hideCredits: true, lyricLanguage: 'auto',
+  visualFx: 'cinema', sway: 75, filter: 66, letterFx: 90, glitch: false, autocomplete: false, errors: false, backgroundFx: false, terminal: false, hideCredits: true, lyricLanguage: 'auto', transparentBg: false,
 };
 export type Settings = typeof defaults;
 type Key = keyof Settings;
@@ -35,6 +35,7 @@ export const languageOverride: FoliumSetting = {
 };
 export const schema = [
   field('theme','Editor theme','Тема редактора',appearance,choices({dark:'Code Dark',olive:'Reference Olive',night:'Tokyo Night'})),
+  field('transparentBg','Transparent background','Прозрачный фон',appearance),
   field('font','Font family','Шрифт',appearance,choices({jetbrains:'JetBrains Mono',system:'System monospace'})),
   field('size','Font size','Размер шрифта',appearance,range(16,54)), field('lineHeight','Line height','Интерлиньяж',appearance,range(1.15,2,0.05)),
   field('opacity','Editor opacity','Непрозрачность фона',appearance,range(0,100)), field('numbers','Line numbers','Номера строк',appearance),

@@ -67,7 +67,7 @@ export function mount(container:HTMLElement, ctx:FoliumStageContext, folium:Foli
       const primary = lines.filter(line => !excluded.has(line.index) && (!next.hideCredits || !isCredit(line.source)));
       program = compose(primary, next, ctx.seed);
     }
-    const display = ctx.getDisplay(), transparent = ctx.getSurface().transparent;
+    const display = ctx.getDisplay(), transparent = next.transparentBg || ctx.getSurface().transparent;
     const w = container.clientWidth || 1, h = container.clientHeight || 1;
     if (force || docChanged || w!==width || h!==height || lastScale!==display.lyricsFontScale ||
         wasTransparent!==transparent || Object.keys(next).some(k => previous[k as keyof typeof next]!==next[k as keyof typeof next])) {
