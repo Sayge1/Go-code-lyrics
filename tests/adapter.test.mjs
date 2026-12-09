@@ -122,3 +122,40 @@ test('language override is available on an expanded mod row and updates the curr
   app.dispose();
   assert.equal(app.sectionChanges.size,0);
 });
+
+test('editor opts into the Folia background and respects transparent surfaces', () => {
+  const app = mountFixture(makeSurface(),activate,fixture);
+  assert.equal(app.def.hostLayers.background,true);
+  assert.equal(app.stage().dataset.transparent,'false');
+  app.change({transparentBg:true});
+  assert.equal(app.stage().dataset.transparent,'true');
+  app.change({transparentBg:false});
+  assert.equal(app.stage().dataset.transparent,'false');
+  app.state.transparent = true;
+  app.change({});
+  assert.equal(app.stage().dataset.transparent,'true');
+  app.dispose();
+});
+
+test('portrait filling is optional and the row cap still applies in landscape', () => {
+  const app = mountFixture(makeSurface(),activate,fixture,{width:500,height:1100,values:{maxLines:4}});
+  const viewportHeight = () => parseFloat(app.find('viewport').style.height);
+  const lineHeight = () => parseFloat(app.stage().style['--lh']);
+  const fullHeight = viewportHeight();
+  assert.ok(fullHeight > 8 * lineHeight());
+
+  app.change({fillPortrait:false});
+  assert.equal(viewportHeight(),4 * lineHeight());
+  app.change({maxLines:8});
+  assert.equal(viewportHeight(),8 * lineHeight());
+  app.change({fillPortrait:true});
+  assert.equal(viewportHeight(),fullHeight);
+
+  app.root.clientWidth = 1100;
+  app.root.clientHeight = 500;
+  app.change({maxLines:4});
+  assert.equal(viewportHeight(),4 * lineHeight());
+  app.change({fillPortrait:false});
+  assert.equal(viewportHeight(),4 * lineHeight());
+  app.dispose();
+});

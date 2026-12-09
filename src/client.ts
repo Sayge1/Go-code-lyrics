@@ -8,7 +8,7 @@ export default function activate(folium: FoliumClientApi) {
   });
   folium.registries.visualizers.register({
     id:'editor', label:{en:'Go Code',ru:'Go Code'}, order:425, settings:schema,
-    hostLayers:{background:false,subtitles:false},
+    hostLayers:{background:true,subtitles:false},
     mount:(container,ctx) => mount(container,ctx,folium,settings),
   });
 }

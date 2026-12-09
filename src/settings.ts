@@ -1,8 +1,8 @@
 import type { FoliumSetting, FoliumSettingValues } from '../types/folium';
 export const defaults = {
-  theme: 'olive', font: 'jetbrains', size: 32, lineHeight: 1.5, opacity: 94, numbers: true, tabs: true,
+  theme: 'olive', font: 'jetbrains', size: 32, lineHeight: 1.5, opacity: 94, transparentBg: false, numbers: true, tabs: true,
   breadcrumbs: false, minimap: false, status: false, smooth: 50, cursor: 'bar', blink: true,
-  scroll: 60, zoom: 68, highlight: true, intensity: 80, mode: 'creative', density: 'medium',
+  scroll: 60, zoom: 68, highlight: true, intensity: 80, mode: 'creative', density: 'medium', fillPortrait: true,
   template: 'auto', maxLines: 14, boilerplate: true, glow: false, brackets: false,
   visualFx: 'cinema', sway: 75, filter: 66, letterFx: 90, glitch: false, autocomplete: false, errors: false, backgroundFx: false, terminal: false, hideCredits: true, lyricLanguage: 'auto',
 };
@@ -35,6 +35,7 @@ export const languageOverride: FoliumSetting = {
 };
 export const schema = [
   field('theme','Editor theme','Тема редактора',appearance,choices({dark:'Code Dark',olive:'Reference Olive',night:'Tokyo Night'})),
+  field('transparentBg','Transparent background','Прозрачный фон',appearance),
   field('font','Font family','Шрифт',appearance,choices({jetbrains:'JetBrains Mono',system:'System monospace'})),
   field('size','Font size','Размер шрифта',appearance,range(16,54)), field('lineHeight','Line height','Интерлиньяж',appearance,range(1.15,2,0.05)),
   field('opacity','Editor opacity','Непрозрачность фона',appearance,range(0,100)), field('numbers','Line numbers','Номера строк',appearance),
@@ -50,6 +51,9 @@ export const schema = [
   field('hideCredits','Hide lyric credits','Скрывать служебные подписи',composition),
   field('density','Code density','Плотность кода',composition,choices({compact:'Compact',medium:'Medium',spacious:'Spacious'})),
   field('template','Template','Шаблон',composition,choices({auto:'Auto',slice:'State and collections',calls:'Selectors and calls',struct:'Control flow',dispatch:'Switch and channels',table:'Map entries'})),
+  field('fillPortrait','Fill height in portrait','Заполнять высоту в портретном режиме',composition,{
+    description: labels('Uses the full height of tall surfaces. Turn off to apply Maximum visible rows in portrait.', 'Использует всю высоту вертикального окна. Выключи, чтобы применить лимит строк и в портретном режиме.'),
+  }),
   field('maxLines','Maximum visible rows','Максимум видимых рядов',composition,range(4,32)),
   field('boilerplate','Surrounding Go boilerplate','Обрамление Go',composition),field('glow','Cursor glow','Свечение курсора',effects),
   field('visualFx','Visual effects preset','Пресет эффектов',effects,choices({cinema:'Cinematic',impact:'Impact',off:'Off'})),

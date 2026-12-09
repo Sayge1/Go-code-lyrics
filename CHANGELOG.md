@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.2.4 — 2026-12-09
+
+- Fill the available height in portrait by default. Turn off **Fill height in portrait** to apply **Maximum visible rows** in portrait as well as landscape.
+- **Transparent background** lets the selected Folia background show through the editor. Folia surfaces that already use transparency retain it.
+- Document the visualizer settings in the README.
+
+Thanks to @furry-maimai-fork for the portrait layout and transparency toggle in [#1](https://github.com/Sayge1/Go-code-lyrics/pull/1).
+
 ## 1.2.3 — 2026-12-09
 
 - Recognize translations attached to lyric boundaries even when the provider also supplies them as fully timed lines.
