@@ -67,7 +67,7 @@ export function mount(container:HTMLElement, ctx:FoliumStageContext, folium:Foli
       const primary = lines.filter(line => !excluded.has(line.index) && (!next.hideCredits || !isCredit(line.source)));
       program = compose(primary, next, ctx.seed);
     }
-    const display = ctx.getDisplay(), transparent = ctx.getSurface().transparent;
+    const display = ctx.getDisplay(), transparent = next.transparentBg || ctx.getSurface().transparent;
     const w = container.clientWidth || 1, h = container.clientHeight || 1;
     if (force || docChanged || w!==width || h!==height || lastScale!==display.lyricsFontScale ||
         wasTransparent!==transparent || Object.keys(next).some(k => previous[k as keyof typeof next]!==next[k as keyof typeof next])) {
@@ -79,13 +79,14 @@ export function mount(container:HTMLElement, ctx:FoliumStageContext, folium:Foli
       const top = (next.tabs?Math.round(fontSize*1.35):0)+(next.breadcrumbs?29:0);
       const safeBottom = Math.max(h*.09, next.terminal?70:0)+(next.status?26:0);
       const available = Math.max(lh,h-top-safeBottom);
-      const viewport = Math.min(available,lh*next.maxLines);
+      const fillPortrait = next.fillPortrait && h > w;
+      const viewport = fillPortrait ? available : Math.min(available, lh * next.maxLines);
       strength = motion.matches ? 0 : next.zoom*next.intensity/10000;
       const maxZoom = 1+.65*strength;
       visible = Math.max(1,viewport/lh/maxZoom);
       const measures = new Map<string,number>();
       const reflow = force || docChanged || w !== width || h !== height || lastScale !== display.lyricsFontScale ||
-        changed(['font','size','lineHeight','numbers','minimap','zoom','intensity','tabs','breadcrumbs','maxLines','status','terminal']);
+        changed(['font','size','lineHeight','numbers','minimap','zoom','intensity','tabs','breadcrumbs','fillPortrait','maxLines','status','terminal']);
       if (reflow) geometry = layout(program,Math.max(fontSize*2,(w*(next.minimap ? .92 : .98))/maxZoom-gutter-fontSize),text => {
         let n = measures.get(text);
         if (n === undefined) { n = pen.measureText(text).width; measures.set(text,n); }
