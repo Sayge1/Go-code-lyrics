@@ -79,7 +79,12 @@ export function mount(container:HTMLElement, ctx:FoliumStageContext, folium:Foli
       const top = (next.tabs?Math.round(fontSize*1.35):0)+(next.breadcrumbs?29:0);
       const safeBottom = Math.max(h*.09, next.terminal?70:0)+(next.status?26:0);
       const available = Math.max(lh,h-top-safeBottom);
-      const viewport = Math.min(available,lh*next.maxLines);
+      // Portrait phones are much taller than wide: the old fixed maxRows cap
+      // left a centered code block with large empty bands above and below it.
+      // In portrait, expand the row budget to consume the available height.
+      const portrait = h > w;
+      const maxRows = portrait ? Math.max(next.maxLines, Math.ceil(available / lh)) : next.maxLines;
+      const viewport = Math.min(available,lh*maxRows);
       strength = motion.matches ? 0 : next.zoom*next.intensity/10000;
       const maxZoom = 1+.65*strength;
       visible = Math.max(1,viewport/lh/maxZoom);
