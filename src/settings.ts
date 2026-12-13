@@ -1,4 +1,5 @@
 import type { FoliumSetting, FoliumSettingValues } from '../types/folium';
+import { tr } from './i18n';
 export const defaults = {
   theme: 'olive', font: 'jetbrains', size: 32, lineHeight: 1.5, opacity: 94, transparentBg: false, numbers: true, tabs: true,
   breadcrumbs: false, minimap: false, status: false, smooth: 50, cursor: 'bar', blink: true,
@@ -8,7 +9,7 @@ export const defaults = {
 };
 export type Settings = typeof defaults;
 type Key = keyof Settings;
-const labels = (en: string, ru: string) => ({ en, ru });
+const labels = (en: string, ru: string) => tr(en, ru);
 const appearance = labels('Appearance', 'Оформление'), animation = labels('Animation', 'Анимация');
 const composition = labels('Code generation', 'Композиция Go'), effects = labels('Effects', 'Эффекты');
 function field(key: Key, en: string, ru: string, group: typeof appearance, detail: Partial<FoliumSetting> = {}): FoliumSetting {
@@ -17,7 +18,7 @@ function field(key: Key, en: string, ru: string, group: typeof appearance, detai
 }
 const range = (min: number, max: number, step = 1) => ({ min, max, step });
 const choices = (items: Record<string, string>): Partial<FoliumSetting> => ({
-  type: 'select', options: Object.entries(items).map(([value, name]) => ({ value, label: { en: name } })),
+  type: 'select', options: Object.entries(items).map(([value, name]) => ({ value, label: tr(name) })),
 });
 const languageOptions = [
   {value:'auto',label:labels('Auto · hide likely translation lines','Авто · скрывать вероятный перевод')},
